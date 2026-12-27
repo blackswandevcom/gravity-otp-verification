@@ -2,23 +2,23 @@
 /*
  * Plugin Name: Gravity Forms - OTP Verification (SMS/EMAIL)
  * Description: A powerful plugin for Gravity Forms that adds OTP verification via SMS/Email to your forms for FREE.
- * Author: Pigment.Dev
- * Author URI: https://pigment.dev/
- * Plugin URI: https://pigment.dev/gravity-otp-verification/
+ * Author: BlackSwanDev
+ * Author URI: https://blackswandev.com/
+ * Plugin URI: https://github.com/blackswandevcom/gravity-otp-verification/
  * Contributors: amirhpcom, pigmentdev
  * Version: 3.2.0
  * Tested up to: 6.8
  * Requires PHP: 7.1
  * Text Domain: gravity-otp-verification
  * Domain Path: /languages
- * Copyright: (c) Pigment.Dev, All rights reserved.
+ * Copyright: (c) BlackSwanDev, All rights reserved.
  * License: GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * @Last modified by: amirhp-com <its@amirhp.com>
  * @Last modified time: 2026/03/12 13:29:19
 */
 namespace PigmentDev\GravityOTPVerification;
-defined("ABSPATH") or die("<h2>Unauthorized Access!</h2><hr><small>Gravity Forms - OTP Verification (SMS/EMAIL) :: Developed by <a href='https://pigment.dev/'>Pigment.Dev</a></small>");
+defined("ABSPATH") or die("<h2>Unauthorized Access!</h2><hr><small>Gravity Forms - OTP Verification (SMS/EMAIL) :: Developed by <a href='https://blackswandev.com/'>BlackSwanDev</a></small>");
 if (!class_exists("gravity_otp")) {
   class gravity_otp {
     public $td = "gravity-otp-verification";
@@ -1609,7 +1609,7 @@ if (!class_exists("gravity_otp")) {
     }
     public function plugin_row_meta($links_array, $plugin_file_name, $plugin_data, $status) {
       if (strpos($plugin_file_name, basename(__FILE__))) {
-        $links_array[] = '<a href="https://github.com/pigment-dev/gravity-otp-verification/wiki" target="_blank" title="'.esc_attr(_x("Documentation", "plugin-meta", "gravity-otp-verification")).'">📖 ' . _x("Docs", "plugin-meta", "gravity-otp-verification") . '</a>';
+        $links_array[] = '<a href="https://github.com/blackswandevcom/gravity-otp-verification/wiki" target="_blank" title="'.esc_attr(_x("Documentation", "plugin-meta", "gravity-otp-verification")).'">📖 ' . _x("Docs", "plugin-meta", "gravity-otp-verification") . '</a>';
         $links_array[] = '<a href="https://patchstack.com/database/wordpress/plugin/gravity-otp-verification/vdp" target="_blank" title="'.esc_attr(_x("Vulnerability Disclosure Program", "plugin-meta", "gravity-otp-verification")).'">🛡️ ' . _x("VDP", "plugin-meta", "gravity-otp-verification") . '</a>';
         $links_array[] = '<a href="https://wordpress.org/support/plugin/gravity-otp-verification/" target="_blank" title="'.esc_attr(_x("Community Support", "plugin-meta", "gravity-otp-verification")).'">🛟 ' . _x("Community Support", "plugin-meta", "gravity-otp-verification") . '</a>';
       }

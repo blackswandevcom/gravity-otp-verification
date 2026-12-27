@@ -3,7 +3,7 @@ Version: 3.2.0
 Stable tag: 3.2.0
 Author: pigmentdev
 Donate link: https://pigment.dev/contact/
-Author URI: https://pigment.dev/
+Author URI: https://blackswandev.com/
 Plugin URI: https://wordpress.org/plugins/gravity-otp-verification/
 Contributors: amirhpcom, pigmentdev
 Tags: gravity-forms, sms authentication, phone verification
@@ -12,7 +12,7 @@ WC requires at least: 5.0
 WC tested up to: 10.0
 Text Domain: gravity-otp-verification
 Domain Path: /languages
-Copyright: (c) Pigment.Dev, All rights reserved.
+Copyright: (c) BlackSwanDev, All rights reserved.
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -107,7 +107,7 @@ Yes! The plugin **automatically converts** Persian and Arabic numerals to Englis
 Yes! It is tested and compatible with **all recent Gravity Forms versions**.
 
 = How can I contribute to this plugin? =
-You can help us improve our works by committing your changes to [pigment-dev/gravity-otp-verification](https://github.com/pigment-dev/gravity-otp-verification)
+You can help us improve our works by committing your changes to [blackswandevcom/gravity-otp-verification](https://github.com/blackswandevcom/gravity-otp-verification)
 
 = How can I report security bugs? =
 You can report security bugs through the Patchstack Vulnerability Disclosure Program. The Patchstack team helps validate, triage and handle any security vulnerabilities. [Report a security vulnerability.](https://patchstack.com/database/vdp/db127ab7-a400-46ce-8355-be4d075e7ff8)
@@ -118,7 +118,7 @@ This plugin is provided **"as is"** without any warranties, express or implied. 
 == Contribution and Support ==
 We welcome contributions to improve the plugin! If you have feature requests, bug reports, or suggestions, please create a GitHub issue or pull request.
 
-Github Repository: [https://github.com/pigment-dev/gravity-otp-verification](https://github.com/pigment-dev/gravity-otp-verification)
+Github Repository: [https://github.com/blackswandevcom/gravity-otp-verification](https://github.com/blackswandevcom/gravity-otp-verification)
 
 For support, contact us at **[support (at) pigment (dot) dev](mailto:support@pigment.dev)**.
 
@@ -146,7 +146,7 @@ Upgrade to enjoy the latest features and security improvements.
 
 == Changelog ==
 
-For the full changelog, please view the [Github Repository](https://github.com/pigment-dev/gravity-otp-verification?tab=readme-ov-file#changelog)
+For the full changelog, please view the [Github Repository](https://github.com/blackswandevcom/gravity-otp-verification?tab=readme-ov-file#changelog)
 
 = v3.2.0 | 2026-03-12 | 1404-12-21 =
 - Fixed WP-SMS gateway integration for better compatibility with the latest version of the plugin.

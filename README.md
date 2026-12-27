@@ -25,7 +25,7 @@ Yes! The plugin **automatically converts** Persian and Arabic numerals to Englis
 Yes! It is tested and compatible with **all recent Gravity Forms versions**.
 ### How can I contribute to this plugin?
 You can contribute by submitting your changes to our **GitHub repository**:
-➡️ [GitHub Repository](https://github.com/pigment-dev/gravity-otp-verification)
+➡️ [GitHub Repository](https://github.com/blackswandevcom/gravity-otp-verification)
 ## Disclaimer and Warranty
 This plugin is provided **"as is"** without any warranties, express or implied. While every effort has been made to ensure reliability and security, the developers are not responsible for any issues arising from its use. Always test in a **staging environment** before deploying to production.
 ## Contribution and Support

@@ -5,7 +5,7 @@
  */
 
 namespace PigmentDev\GravityOTPVerification;
-defined("ABSPATH") or die("<h2>Unauthorized Access!</h2><hr><small>Gravity Forms - OTP Verification (SMS/EMAIL) :: Developed by <a href='https://pigment.dev/'>Pigment.Dev</a></small>");
+defined("ABSPATH") or die("<h2>Unauthorized Access!</h2><hr><small>Gravity Forms - OTP Verification (SMS/EMAIL) :: Developed by <a href='https://blackswandev.com/'>BlackSwanDev</a></small>");
 if (!class_exists('GF_Field')) return;
 
 class GF_Field_OTP extends \GF_Field {

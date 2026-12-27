@@ -6,7 +6,7 @@
 
 namespace PigmentDev\GravityOTPVerification;
 
-defined("ABSPATH") or die("<h2>Unauthorized Access!</h2><hr><small>Gravity Forms - OTP Verification (SMS/EMAIL) :: Developed by <a href='https://pigment.dev/'>Pigment.Dev</a></small>");
+defined("ABSPATH") or die("<h2>Unauthorized Access!</h2><hr><small>Gravity Forms - OTP Verification (SMS/EMAIL) :: Developed by <a href='https://blackswandev.com/'>BlackSwanDev</a></small>");
 class setting_page extends gravity_otp {
   public function __construct() {
     parent::__construct();
@@ -54,7 +54,7 @@ class setting_page extends gravity_otp {
           <a href="#" data-tab="tab_email" class="nav-tab"><?php echo  esc_attr__("Email", "gravity-otp-verification"); ?></a>
           <a href="#" data-tab="tab_translate" class="nav-tab"><?php echo  esc_attr__("Translate", "gravity-otp-verification"); ?></a>
           <a href="#" data-tab="tab_str_replace" class="nav-tab"><?php echo  esc_attr__("String Replace", "gravity-otp-verification"); ?></a>
-          <a href="https://github.com/pigment-dev/gravity-otp-verification/wiki" target="_blank" class="nav-tab external"><?php echo  esc_attr__("Documentation", "gravity-otp-verification"); ?> <i class="fas fa-external-link fa-fw"></i></a>
+          <a href="https://github.com/blackswandevcom/gravity-otp-verification/wiki" target="_blank" class="nav-tab external"><?php echo  esc_attr__("Documentation", "gravity-otp-verification"); ?> <i class="fas fa-external-link fa-fw"></i></a>
           <a href="<?php echo esc_url(admin_url("admin.php?page=gravity_otp_verification_log")); ?>" target="_self" class="nav-tab external"><?php echo  esc_attr__("Logs", "gravity-otp-verification"); ?> <i class="fas fa-external-link fa-fw"></i></a>
         </nav>
         <?php

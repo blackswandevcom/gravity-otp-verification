@@ -1376,8 +1376,8 @@ msgid "Choose %s"
 msgstr "%s را انتخاب کنید"
 
 #. Plugin URI of the plugin/theme
-msgid "https://pigment.dev/gravity-otp-verification/"
-msgstr "https://pigment.dev/gravity-otp-verification/"
+msgid "https://github.com/blackswandevcom/gravity-otp-verification/"
+msgstr "https://github.com/blackswandevcom/gravity-otp-verification/"
 
 #. Description of the plugin/theme
 msgid ""
@@ -1388,12 +1388,12 @@ msgstr ""
 "طریق پیامک یا ایمیل را به فرم‌های شما به صورت رایگان اضافه می‌کند."
 
 #. Author of the plugin/theme
-msgid "Pigment.Dev"
+msgid "BlackSwanDev"
 msgstr "توسعه پیگمنت"
 
 #. Author URI of the plugin/theme
-msgid "https://pigment.dev/"
-msgstr "https://pigment.dev/"
+msgid "https://blackswandev.com/"
+msgstr "https://blackswandev.com/"
 
 #~ msgid "Mobile Field ID"
 #~ msgstr "آیدی فیلد موبایل"
