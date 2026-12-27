@@ -35,11 +35,35 @@ jQuery.noConflict();
       $(document.body).append("<toast style='--toast-bg: rgba(139, 2, 2, 0.8);'>toast</toast>");
       setTimeout(function () { $("toast").empty(); }, 100);
     }
+    var otp_field_selector = ".gfield--type-otp, .gfield--input-type-otp";
+    var gated_forms = {};
+    function get_otp_field($btn) {
+      return $("#" + $btn.data("mobile-field").replace(/_[^_]*$/, "_" + $btn.data("field-id")));
+    }
+    function same_form_page($a, $b) {
+      return $a.closest(".gform_page").get(0) === $b.closest(".gform_page").get(0);
+    }
+    function get_current_page($form) {
+      var $page = $form.find(".gform_page").filter(":visible").first();
+      return $page.length ? $page : $form;
+    }
+    // Lock the submit button only while the current page shows an OTP field that needs a code.
+    function gate_submit(form_id) {
+      var $form = $("#gform_" + form_id);
+      var needs_code = get_current_page($form).find(otp_field_selector).filter(function () {
+        return $(this).attr("data-conditional-logic") !== "hidden";
+      }).length > 0;
+      if (needs_code !== gated_forms[form_id]) {
+        gated_forms[form_id] = needs_code;
+        $("#gform_submit_button_" + form_id).prop("disabled", needs_code);
+      }
+    }
     function place_otp_btn() {
       $(".send-otp-btn").each(function (i, x) {
         var me = $(this);
         var mobileField = $("#"+me.data("mobile-field"));
-        if (mobileField.length) {
+        // The button sits next to the receiver field only when both are on the same form page.
+        if (mobileField.length && same_form_page(mobileField, get_otp_field(me))) {
           mobileField.find(".ginput_container").addClass("has-otp-btn-wrapper").append(me);
         }
       });
@@ -48,9 +72,13 @@ jQuery.noConflict();
 
     $(document).on('gform_page_loaded', function(event, form_id, current_page){
       place_otp_btn();
-      $(".hide-otp-field").hide();
-      $("#gform_submit_button_"+form_id).prop("disabled", true);
-      // $("variable")
+      // Keep the field visible when it still holds the send button (receiver is on another page).
+      $("#gform_" + form_id + " .hide-otp-field").not(":has(.send-otp-btn)").hide();
+      gated_forms[form_id] = false;
+      gate_submit(form_id);
+    });
+    $(document).on('gform_post_conditional_logic', function(event, form_id){
+      if (form_id in gated_forms) { gate_submit(form_id); }
     });
 
     var persianNumbers = [/۰/g, /۱/g, /۲/g, /۳/g, /۴/g, /۵/g, /۶/g, /۷/g, /۸/g, /۹/g], arabicNumbers  = [/٠/g, /١/g, /٢/g, /٣/g, /٤/g, /٥/g, /٦/g, /٧/g, /٨/g, /٩/g],
@@ -71,14 +99,19 @@ jQuery.noConflict();
         $this.val(val[0]);
         const next = $this.next(".otp-input");
         if (next.length) { next.focus(); }
-        else if ($this.is(":last-child")) { $this.parents("form").find(".gform_button.button[type='submit']").prop("disabled", false).click(); }
+        else {
+          const $form = $this.parents("form");
+          $form.find(".gform_button.button[type='submit']").prop("disabled", false);
+          // Go to the next page when there is one, submit only from the last page.
+          get_current_page($form).find(".gform_next_button, .gform_button.button[type='submit']").filter(":visible").first().click();
+        }
       }
     });
     $(document).on("click", ".send-otp-btn", function () {
       const $btn = $(this);
       const formId = $btn.parents("form").data("formid");
-      $btn.parents("form").find(".gfield--input-type-otp").hide();
-      $btn.parents("form").find(".gfield--input-type-otp .validation_message").empty();
+      $btn.parents("form").find(otp_field_selector).not(":has(.send-otp-btn)").hide();
+      $btn.parents("form").find(otp_field_selector).find(".validation_message").empty();
       const fieldId = $btn.data("field-id");
       const $mobileField = $btn.parents("form").find($btn.data("mobile"));
       const otpType = $btn.data("otp_type") || "mobile";
@@ -107,7 +140,7 @@ jQuery.noConflict();
             let timeLeft = response.data.timer;
             show_toast(response.data.message, $success_color);
             $("#gform_submit_button_"+formId).prop("disabled", false);
-            $btn.parents("form").find(".gfield--input-type-otp").slideDown("slow");
+            $btn.parents("form").find(otp_field_selector).slideDown("slow");
             const timer = setInterval(() => {
               $timer.text(gravity_otp_verification_vars.wait_btn.replace("%d", timeLeft));
               timeLeft--;

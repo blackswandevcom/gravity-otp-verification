@@ -1,13 +1,13 @@
 === Gravity Forms - OTP Verification (SMS/EMAIL) ===
-Version: 3.2.0
-Stable tag: 3.2.0
-Author: pigmentdev
-Donate link: https://pigment.dev/contact/
+Version: 3.2.1
+Stable tag: 3.2.1
+Author: BlackSwanDev
+Donate link: https://blackswandev.com/#contact
 Author URI: https://blackswandev.com/
 Plugin URI: https://wordpress.org/plugins/gravity-otp-verification/
-Contributors: amirhpcom, pigmentdev
+Contributors: blackswanlab, amirhpcom
 Tags: gravity-forms, sms authentication, phone verification
-Tested up to: 6.9
+Tested up to: 7.1
 WC requires at least: 5.0
 WC tested up to: 10.0
 Text Domain: gravity-otp-verification
@@ -120,11 +120,19 @@ We welcome contributions to improve the plugin! If you have feature requests, bu
 
 Github Repository: [https://github.com/blackswandevcom/gravity-otp-verification](https://github.com/blackswandevcom/gravity-otp-verification)
 
-For support, contact us at **[support (at) pigment (dot) dev](mailto:support@pigment.dev)**.
+For support, contact us at **[support (at) blackswandev (dot) com](mailto:support@blackswandev.com)**.
 
 
 == Upgrade Notice ==
 Upgrade to enjoy the latest features and security improvements.
+
+= v3.2.1 | 2026-12-27 | 1405-10-06 =
+- Fixed the submit button staying disabled on multi-page AJAX forms that have no OTP field on the last page.
+- Fixed the OTP field and submit button when the OTP field is hidden by conditional logic.
+- Fixed the OTP field staying hidden when the receiver field and the OTP field are on different pages.
+- Fixed the Receiver Field list staying on "Loading..." when Gravity Forms no-conflict mode is on.
+- Fixed expired email codes being re-sent by SMS instead of email.
+- The plugin is now published by BlackSwanDev.
 
 = v3.2.0 | 2026-03-12 | 1404-12-21 =
 - Fixed WP-SMS gateway integration for better compatibility with the latest version of the plugin.
@@ -147,6 +155,14 @@ Upgrade to enjoy the latest features and security improvements.
 == Changelog ==
 
 For the full changelog, please view the [Github Repository](https://github.com/blackswandevcom/gravity-otp-verification?tab=readme-ov-file#changelog)
+
+= v3.2.1 | 2026-12-27 | 1405-10-06 =
+- Fixed the submit button staying disabled on multi-page AJAX forms that have no OTP field on the last page.
+- Fixed the OTP field and submit button when the OTP field is hidden by conditional logic.
+- Fixed the OTP field staying hidden when the receiver field and the OTP field are on different pages.
+- Fixed the Receiver Field list staying on "Loading..." when Gravity Forms no-conflict mode is on.
+- Fixed expired email codes being re-sent by SMS instead of email.
+- The plugin is now published by BlackSwanDev.
 
 = v3.2.0 | 2026-03-12 | 1404-12-21 =
 - Fixed WP-SMS gateway integration for better compatibility with the latest version of the plugin.

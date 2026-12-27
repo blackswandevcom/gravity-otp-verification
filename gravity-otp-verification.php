@@ -5,9 +5,8 @@
  * Author: BlackSwanDev
  * Author URI: https://blackswandev.com/
  * Plugin URI: https://github.com/blackswandevcom/gravity-otp-verification/
- * Contributors: amirhpcom, pigmentdev
- * Version: 3.2.0
- * Tested up to: 6.8
+ * Contributors: blackswanlab, amirhpcom
+ * Version: 3.2.1
  * Requires PHP: 7.1
  * Text Domain: gravity-otp-verification
  * Domain Path: /languages
@@ -23,7 +22,7 @@ if (!class_exists("gravity_otp")) {
   class gravity_otp {
     public $td = "gravity-otp-verification";
     public $db_slug = "gravity_otp_verification";
-    public $version = "3.2.0";
+    public $version = "3.2.1";
     public $script_version;
     public $db_version = "3.0.0";
     public $title = "Gravity Forms - OTP Verification";
@@ -602,7 +601,7 @@ if (!class_exists("gravity_otp")) {
     #region string-replace and translate-replace >>>>>>>>>>>>>
     public function gettext_translate($translated_text, $text_to_translate, $domain) {
       try {
-        $debug = json_decode($this->gettext_replace);
+        $debug = json_decode((string) $this->gettext_replace);
         if (isset($debug->gettext)) {
           foreach ($debug->gettext as $obj) {
             $original    = trim($obj->original);
@@ -642,7 +641,7 @@ if (!class_exists("gravity_otp")) {
     }
     public function str_replace_translate($content) {
       try {
-        $debug = json_decode($this->str_replace);
+        $debug = json_decode((string) $this->str_replace);
         if (isset($debug->gettext)) {
           foreach ($debug->gettext as $obj) {
             if ("yes" != $obj->active) continue;
@@ -661,7 +660,7 @@ if (!class_exists("gravity_otp")) {
     public function buffer_start_replace_translate() {
       ob_start(function ($content) {
         try {
-          $debug = json_decode($this->str_replace);
+          $debug = json_decode((string) $this->str_replace);
           if (isset($debug->gettext)) {
             foreach ($debug->gettext as $obj) {
               if ("yes" != $obj->active) continue;
@@ -894,6 +893,9 @@ if (!class_exists("gravity_otp")) {
 
       foreach ($form['fields'] as &$field) {
         if ($field->type === 'otp') {
+          // A field hidden by conditional logic is not shown to the user, so no code is needed.
+          if (\GFFormsModel::is_field_hidden($form, $field, array())) continue;
+
           $has_otp_field = true;
           $otp_page_number = $field->pageNumber;
 
@@ -990,7 +992,11 @@ if (!class_exists("gravity_otp")) {
             $min = (int) str_pad('1', $otp_digits, '0', STR_PAD_RIGHT); // e.g., 10000 for 5 digits
             $max = (int) str_pad('9', $otp_digits, '9', STR_PAD_RIGHT); // e.g., 99999 for 5 digits
             $new_otp = random_int($min, $max);
-            $this->send_sms($phone_number, $new_otp);
+            if (isset($field->otpType) && $field->otpType === 'email') {
+              $this->send_mail($phone_number, $new_otp);
+            } else {
+              $this->send_sms($phone_number, $new_otp);
+            }
             set_transient('gravity_otp_verification_' . $phone_number, $new_otp, 5 * MINUTE_IN_SECONDS);
 
             $validation_result['is_valid'] = false;

@@ -31,10 +31,18 @@ This plugin is provided **"as is"** without any warranties, express or implied. 
 ## Contribution and Support
 We welcome contributions to improve the plugin! If you have feature requests, bug reports, or suggestions, please create a GitHub issue or pull request.
 
-For support, contact us at **[support (@) pigment (.) dev](mailto:support@pigment.dev)**.
+For support, contact us at **[support (@) blackswandev (.) com](mailto:support@blackswandev.com)**.
 ## License
 This plugin is licensed under **GPLv2 or later**. See [LICENSE](https://www.gnu.org/licenses/gpl-2.0.html) for details.
 ## Changelog
+
+#### v3.2.1 | 2026-12-27 | 1405-10-06
+- Fixed the submit button staying disabled on multi-page AJAX forms that have no OTP field on the last page.
+- Fixed the OTP field and submit button when the OTP field is hidden by conditional logic.
+- Fixed the OTP field staying hidden when the receiver field and the OTP field are on different pages.
+- Fixed the Receiver Field list staying on "Loading..." when Gravity Forms no-conflict mode is on.
+- Fixed expired email codes being re-sent by SMS instead of email.
+- The plugin is now published by BlackSwanDev.
 
 #### v3.2.0 | 2026-03-12 | 1404-12-21
 - Fixed WP-SMS gateway integration for better compatibility with the latest version of the plugin.

@@ -1389,7 +1389,7 @@ msgstr ""
 
 #. Author of the plugin/theme
 msgid "BlackSwanDev"
-msgstr "توسعه پیگمنت"
+msgstr "بلک‌سوان"
 
 #. Author URI of the plugin/theme
 msgid "https://blackswandev.com/"
@@ -1427,11 +1427,7 @@ msgstr "https://blackswandev.com/"
 #~ "این افزونه با تأیید شماره موبایل کاربران از طریق ارسال پیامک قبل از ذخیره فرم، "
 #~ "اصالت شماره موبایل وارد شده در فرم را تایید میکند"
 
-#~ msgid "BlackSwanDev"
-#~ msgstr "BlackSwanDev"
 
-#~ msgid "https://blackswandev.com/"
-#~ msgstr "https://blackswandev.com/"
 
 #~ msgid "Select a field"
 #~ msgstr "انتخاب فیلد"

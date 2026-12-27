@@ -190,6 +190,16 @@ add_action("gform_field_standard_settings", function($position, $form_id) {
   }
 }, 50, 2);
 
+// Gravity Forms "no-conflict mode" removes scripts it does not know, which left the Receiver Field list on "Loading...".
+add_filter("gform_noconflict_scripts", function ($scripts) {
+  $scripts[] = "gravity_otp_verification_gf_setting";
+  return $scripts;
+});
+add_filter("gform_noconflict_styles", function ($styles) {
+  $styles[] = "gf-otp-style";
+  return $styles;
+});
+
 add_filter("gform_tooltips", function ($tooltips) {
   $tooltips['form_field_otp_digits'] = esc_html__('Select the number of digits for the OTP code.', 'gravity-otp-verification');
   $tooltips['form_field_mobile_field_id'] = esc_html__('Enter the ID of the field that contains the mobile number.', 'gravity-otp-verification');
